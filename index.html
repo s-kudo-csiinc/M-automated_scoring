@@ -1,5 +1,135 @@
 <!DOCTYPE html>
 <html lang="ja">
-<head><meta charset="UTF-8"><title>麻雀点数計算</title></head>
-<body><h1>準備中</h1></body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f5c45">
+  <title>麻雀点数計算</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <h1>麻雀点数計算</h1>
+    <button type="button" id="clear-all" class="text-button">すべてクリア</button>
+  </header>
+
+  <main>
+    <!-- 手牌の表示 -->
+    <section class="card" aria-labelledby="hand-title">
+      <div class="card-head">
+        <h2 id="hand-title">手牌</h2>
+        <span id="hand-count" class="muted"></span>
+      </div>
+      <div class="hand-row">
+        <div id="hand" class="tiles hand" aria-label="手牌"></div>
+        <div class="win-slot">
+          <span class="slot-label">和了牌</span>
+          <div id="win" class="tiles"></div>
+        </div>
+      </div>
+      <div id="melds" class="melds" aria-label="副露"></div>
+      <div class="indicator-row">
+        <div>
+          <span class="slot-label">ドラ表示牌</span>
+          <div id="dora" class="tiles small"></div>
+        </div>
+        <div id="ura-wrap">
+          <span class="slot-label">裏ドラ表示牌</span>
+          <div id="ura" class="tiles small"></div>
+        </div>
+      </div>
+      <p class="hint">表示されている牌をタップすると取り消せます</p>
+    </section>
+
+    <!-- 牌の入力 -->
+    <section class="card" aria-labelledby="input-title">
+      <h2 id="input-title" class="visually-hidden">牌の入力</h2>
+      <div class="tabs" role="tablist" id="mode-tabs">
+        <button type="button" role="tab" data-mode="hand">手牌</button>
+        <button type="button" role="tab" data-mode="meld">副露</button>
+        <button type="button" role="tab" data-mode="dora">ドラ</button>
+        <button type="button" role="tab" data-mode="ura">裏ドラ</button>
+      </div>
+
+      <div id="meld-types" class="segmented meld-types" hidden>
+        <button type="button" data-meld="chi">チー</button>
+        <button type="button" data-meld="pon">ポン</button>
+        <button type="button" data-meld="minkan">明槓</button>
+        <button type="button" data-meld="ankan">暗槓</button>
+      </div>
+
+      <p id="mode-hint" class="hint"></p>
+      <div id="palette" class="palette"></div>
+    </section>
+
+    <!-- 和了の状況 -->
+    <section class="card" aria-labelledby="situation-title">
+      <h2 id="situation-title">状況</h2>
+
+      <div class="field">
+        <span class="field-label">和了</span>
+        <div class="segmented" data-name="isTsumo">
+          <button type="button" data-value="false">ロン</button>
+          <button type="button" data-value="true">ツモ</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">場風</span>
+        <div class="segmented" data-name="roundWind">
+          <button type="button" data-value="0">東</button>
+          <button type="button" data-value="1">南</button>
+          <button type="button" data-value="2">西</button>
+          <button type="button" data-value="3">北</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">自風</span>
+        <div class="segmented" data-name="seatWind">
+          <button type="button" data-value="0">東(親)</button>
+          <button type="button" data-value="1">南</button>
+          <button type="button" data-value="2">西</button>
+          <button type="button" data-value="3">北</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label">リーチ</span>
+        <div class="segmented" data-name="riichi">
+          <button type="button" data-value="0">なし</button>
+          <button type="button" data-value="1">立直</button>
+          <button type="button" data-value="2">ダブル立直</button>
+        </div>
+      </div>
+
+      <div class="checks">
+        <label><input type="checkbox" data-name="ippatsu"> 一発</label>
+        <label><input type="checkbox" data-name="rinshan"> 嶺上開花</label>
+        <label><input type="checkbox" data-name="chankan"> 槍槓</label>
+        <label><input type="checkbox" data-name="haitei"> <span id="haitei-label">河底撈魚</span></label>
+        <label><input type="checkbox" data-name="tenhou"> <span id="tenhou-label">天和・地和</span></label>
+      </div>
+
+      <div class="field-row">
+        <label class="stepper">
+          <span class="field-label">本場</span>
+          <input type="number" inputmode="numeric" min="0" max="99" value="0" data-name="honba">
+        </label>
+        <label class="stepper">
+          <span class="field-label">供託</span>
+          <input type="number" inputmode="numeric" min="0" max="99" value="0" data-name="kyoutaku">
+          <span class="muted">本</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 結果 -->
+    <section class="card result" id="result" aria-live="polite"></section>
+  </main>
+
+  <footer class="app-footer muted">
+    ルール：喰いタンあり・後付けあり・連風牌の雀頭4符・切り上げ満貫なし・ダブル役満あり
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
 </html>

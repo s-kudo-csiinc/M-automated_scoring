@@ -1,0 +1,9 @@
+# Cloudflare に公開しないファイル
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+.wrangler
+node_modules
+tests
+README.md
